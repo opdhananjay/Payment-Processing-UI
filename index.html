@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FancyBox 2.0.5 Example</title>
+
+    <!-- jQuery (use 1.x for Fancybox 2.0.5 compatibility) -->
+    <script src="https://code.jquery.com/jquery-1.8.3.min.js"></script>
+
+    <!-- FancyBox v2.0.5 -->
+    <link rel="stylesheet" href="./fancybox/jquery.fancybox2.0.5.css">
+    <script src="./fancybox/jquery.fancybox.pack2-0-5.js"></script>
+
+    <style>
+       
+       .section{
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+       }
+
+       .active {
+            display: block;
+       }
+       
+    </style>
+
+    <style>
+        
+        .payment-container{
+            background: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+            overflow: hidden;
+            font-family: Arial, sans-serif; 
+        }
+       
+    </style>
+
+    <!-- Payment Header Style Start -->
+    <style>
+            .payment-header {
+                display: flex;
+                align-items: center;
+                /* background: linear-gradient(to right, #f0f0f0, #ffffff); Example background */
+                padding: 4px 10px;
+                /* border-radius: 8px; */
+                /* -webkit-box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); */
+                background: linear-gradient(135deg, #00b4d8, #0077b6, #90e0ef);
+                color: white;
+            }
+
+            .payment-header .card-logo {
+                width: 25px;
+                margin-right: 10px;
+                /* Make image blend better with background */
+                background-color: transparent;
+                -webkit-filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15)); /* Optional subtle shadow */
+                filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+                /* Optional: if image has white or light background, make it rounded */
+                border-radius: 4px;
+                filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.5));
+            }
+
+            .payment-header h2{
+                font-size: 1rem;
+            }
+
+    </style>
+
+    <!-- Payment Header Style Ends -->
+    
+    <!-- Payment Footer Style Start -->
+    <style>
+        .payment-footer {
+            text-align: center;
+            /* padding: 10px; */
+           /* background-color: #f0f0f0;  Example background */
+            border-top: 1px solid #ccc;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+    <!-- Payment Footer Style Ends -->
+
+    <!-- Custom Select Start -->
+
+    <style>
+        .custom-select {
+            appearance: none; /* Removes default browser arrow */
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 15px;
+            color: #333;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+            }
+
+            .custom-select:hover {
+            border-color: #007bff;
+            box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+            }
+
+            .custom-select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+            }
+
+            .custom-select option {
+            padding: 10px;
+            }
+
+    </style>
+
+    <!-- Custom Select Ends -->
+
+    <!-- First Screen (User input)  Start -->
+    <style>
+
+        .payment-screen{
+            display: none;
+            padding: 20px;
+            background-color: #ffffff; /* White background for the screen */
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.08); /* Subtle shadow for depth */
+        }
+
+        .payment-screen.active {
+             display: block;
+        }
+
+        .payment-form{
+            display: grid;
+            grid-template-columns: 1fr;
+            gap:16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+       .form-group label{
+            font-size:14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color:#444;
+       }
+
+       .form-control{
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+       }
+
+       .form-control:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        /* Future fields side by side */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-grid .form-field {
+            margin-bottom: 0;
+        }
+
+        .form-field label{
+            font-size:14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color:#444;
+       } 
+
+    </style>
+    <!-- First Screen (User input) End -->
+
+    <!-- Buttons Section Start -->
+
+    <style>
+        /* Button Section Container */
+        .button-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* margin-top: 4px; */
+        padding: 15px;
+        /* border-top: 1px solid #e0e0e0; */
+        }
+
+        /* Common Button Style */
+        .btn {
+        padding: 10px 22px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Close Button (Left Side) */
+        .close-btn {
+        background: #f5f5f5;
+        color: #444;
+        }
+        .close-btn:hover {
+        background: #e0e0e0;
+        }
+
+        /* Primary Button (Initiate Payment) */
+        .primary-btn {
+        background: linear-gradient(135deg, #2b8be5, #00c6ff);
+        color: white;
+        }
+        .primary-btn:hover {
+        background: linear-gradient(135deg, #2477c6, #00a6dd);
+        }
+
+        /* Cancel Button */
+        .cancel-btn {
+        background: linear-gradient(135deg, #ff4e50, #f857a6);
+        color: white;
+        }
+        .cancel-btn:hover {
+        background: linear-gradient(135deg, #e04344, #e04890);
+        }
+
+        /* Right button group */
+        .right-buttons {
+        display: flex;
+        gap: 12px;
+        }
+
+    </style>
+
+    <!-- Button Seciton Ends -->
+
+    <!-- Processing Start -->
+    
+    <style>
+        /* Container */
+        .processing-container{
+        text-align:center;
+        padding:28px 22px;
+        background:#fff;
+        border-radius:12px;
+        box-shadow:0 6px 18px rgba(0,0,0,.12);
+        max-width:420px;
+        margin:0 auto;
+        color:#1f2937;
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;
+        }
+
+        /* Spinner */
+        .loader{
+        border:6px solid rgba(0,0,0,.08);
+        border-top:6px solid #3b82f6;
+        border-radius:50%;
+        width:60px;height:60px;
+        margin:0 auto 16px;
+        animation:spin 1s linear infinite;
+        }
+        @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+        /* Title */
+        #processingTitle{font-size:1.15rem;margin:6px 0 12px}
+
+        /* Progress */
+        .progress-wrapper{
+        width:100%;
+        height:14px;
+        background:#eef2f7;
+        border-radius:999px;
+        overflow:hidden;
+        margin:10px auto 16px;
+        }
+        .progress-bar{
+        height:100%;
+        width:0%;
+        background:linear-gradient(90deg,#22c55e,#3b82f6);
+        transition:width .5s ease;
+        }
+
+        /* Current step (only one li is shown) */
+        .steps{
+        list-style:none;
+        padding:0;margin:0;
+        }
+        .steps li{
+        display:block;
+        font-size:.98rem;
+        padding:10px 12px;
+        background:#f8fafc;
+        border-left:4px solid #3b82f6;
+        border-radius:6px;
+        }
+
+    </style>
+     
+     <!-- Processing Ends  -->
+
+    <!-- Success Start -->
+
+    <style>
+        .success-container {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+}
+
+.success-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 22px;
+  color: #16a34a; /* green tone */
+  margin-bottom: 6px;
+}
+
+.subtext {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+
+.transaction-details {
+  text-align: left;
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.transaction-details p {
+  margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  color: #374151;
+}
+
+.transaction-details span {
+  font-weight: 600;
+  color: #111827;
+}
+
+.btn-home {
+  width: 100%;
+  padding: 10px;
+  background: #16a34a;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-home:hover {
+  background: #15803d;
+}
+
+    </style>
+    
+
+    <!-- Success Ends -->
+</head>
+
+<body>
+
+    <button type="button" id="openTran">Open Transaction</button>
+
+    <!-- Hidden Inline Div -->
+    <!-- Hidden Inline Div -->
+    <div id="divTran" style="display:none; width:500px;">
+        <a href="#divTran" id="btnTrandiv"></a>
+
+        <!-- Payment Main Container -->
+        <div class="payment-container">
+
+            <!-- Header -->
+            <div class="payment-header">
+                <img src="./credit-card.png" alt="Card Logo" class="card-logo" />
+                <h2>Payment Information</h2>
+            </div>
+
+            <!-- Body (Dynamic Sections) -->
+            <div class="payment-body">
+
+                    <!-- First Screen (User input) -->
+                    <div class="payment-screen active" id="payment-input-screen">
+                        
+                        <div class="payment-form">
+
+                            <!-- Device Selection -->
+                            <div class="form-group">
+                                <label for="deviceSelect">Device Selection</label>
+                                <select id="deviceSelect" class="form-control custom-select">
+                                    <option value="device1">Device 1</option>
+                                    <option value="device2">Device 2</option>
+                                    <option value="device3">Device 3</option>
+                                </select>
+                            </div>
+
+                            <!-- Patient Information -->
+                            <div class="form-group">
+                                <label for="patientEmail">Patient Email</label>
+                                <input type="text" id="patientEmail" class="form-control" placeholder="Enter email" />
+                            </div>
+
+                            
+                            <div class="form-group">
+                                <label for="patientPhone">Patient Phone Number</label>
+                                <input type="text" id="patientPhone" class="form-control" placeholder="Enter phone number" />
+                            </div>
+
+                            <!-- Transaction Information -->
+                            <div class="form-group">
+                                <label for="transactionAmount">Transaction Amount</label>
+                                <input type="number" id="transactionAmount" class="form-control" placeholder="Enter amount" />
+                            </div>
+
+                            <!-- Future Fields -->
+                            <div class="form-grid" style="display: none;">
+                                <div class="form-field ">
+                                    <label for="future1">Future Field 1</label>
+                                    <input type="text" id="future1" class="form-control" placeholder="Enter field 1">
+                                </div>
+                                <div class="form-field">
+                                    <label for="future2">Future Field 2</label>
+                                    <input type="text" id="future2" class="form-control" placeholder="Enter field 2">
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                    </div>
+            
+                    <!-- Processing Screen -->
+                    <section class="payment-screen" id="processing-screen">
+                    <div class="processing-container">
+                        <div class="loader" aria-hidden="true"></div>
+                        <h2 id="processingTitle">Processing your payment…</h2>
+
+                        <!-- Progress -->
+                        <div class="progress-wrapper" aria-label="Payment progress">
+                        <div class="progress-bar" id="progressBar" role="progressbar"
+                            aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+
+                        <!-- Single current step only -->
+                        <ul id="processingSteps" class="steps"></ul>
+                    </div>
+                    </section>
+
+                     <!-- Success Screen -->
+                     <!-- Success Screen -->
+                    <section class="payment-screen" id="success-screen">
+                    <div class="success-container">
+                        <!-- Success Icon -->
+                        <div class="success-icon">✅</div>
+
+                        <!-- Title -->
+                        <h2>Payment Successful</h2>
+                        <p class="subtext">Your payment has been processed successfully.</p>
+
+                        <!-- Transaction details -->
+                        <div class="transaction-details">
+                        <p><span>Transaction ID:</span> #123456789</p>
+                        <p><span>Amount:</span> ₹1,200</p>
+                        <p><span>Status:</span> Completed</p>
+                        </div>
+
+                        <!-- Button -->
+                        <button class="btn-home" onclick="goToHome()">Go to Dashboard</button>
+                    </div>
+                    </section>
+
+
+
+            
+                     <!-- Failure Screen -->
+            </div>
+
+            <!-- Button Section (Global for all screens) -->
+            <div class="button-section">
+                <button class="btn close-btn">Close</button>
+                <div class="right-buttons">
+                    <button id="initiateBtn" class="btn primary-btn">Initiate Payment</button>
+                    <button id="cancelBtn" class="btn cancel-btn" style="display:none;">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="payment-footer">
+                <p>Powered by <strong>HMIS</strong> | 🔒 100% Secure Payment </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        $(function () {
+            // Initialize FancyBox on hidden anchor
+            $("#btnTrandiv").fancybox({
+                transitionIn: 'elastic',
+                transitionOut: 'elastic',
+                speedIn: 100,
+                speedOut: 100,
+                overlayShow: true,
+                autoDimensions: false,
+                cyclic: true,
+                showNavArrows: true,
+            });
+
+            // Open popup programmatically
+            $("#openTran").click(function () {
+
+            });
+            $("a#btnTrandiv").click();
+
+            $('#initiateBtn').click(function(){
+                switchSection("processing-screen");
+                 startProcessingSteps(() => {
+                    // after 100% -> go to success screen
+                    switchSection("success-screen");
+                 });
+            });
+
+        });
+
+        function switchSection(sectionId){
+            document.querySelectorAll('.payment-screen').forEach(function(section){
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+         // Call this when "Initiate Payment" is clicked
+        function startProcessingSteps(onDone){
+            const steps = [
+                "Reference ID generated…",
+                "Sending payment request to bank…",
+                "Awaiting bank confirmation…",
+                "Finalizing payment…"
+            ];
+
+            const stepsEl   = document.getElementById("processingSteps");
+            const barEl     = document.getElementById("progressBar");
+            const titleEl   = document.getElementById("processingTitle");
+
+            // reset
+            stepsEl.innerHTML = "";
+            barEl.style.width = "0%";
+            barEl.setAttribute("aria-valuenow", "0");
+            let i = 0;
+
+            // helper to show ONLY current step + update progress
+            function showStep(idx){
+                const pct = Math.round(((idx + 1) / steps.length) * 100);
+                stepsEl.innerHTML = `<li>${steps[idx]}</li>`;
+                barEl.style.width = pct + "%";
+                barEl.setAttribute("aria-valuenow", String(pct));
+            }
+
+            // show first step immediately
+            showStep(i);
+
+            const timer = setInterval(()=>{
+                i++;
+                if(i < steps.length){
+                showStep(i);
+                }else{
+                clearInterval(timer);
+                // finished (100%)
+                titleEl.textContent = "Processing complete";
+                // optional: call success transition callback
+                if(typeof onDone === "function"){ onDone(); }
+                }
+            }, 1800); // change step every 1.8s (adjust as needed)
+         }
+
+
+    </script>
+
+</body>
+
+</html>
